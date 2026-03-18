@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>Viaje a Miami 🌴</title>
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=DM+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --teal: #00C9B1;
+      --gold: #FFD166;
+      --pink: #FF85A1;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(180deg, #0D2B45 0%, #1a4a6e 28%, #c75b3a 58%, #FFD166 80%, #ffe8b0 100%);
+      font-family: 'DM Sans', sans-serif;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    .sun {
+      position: fixed;
+      bottom: 36%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 90px;
+      height: 90px;
+      background: radial-gradient(circle, #fffaaa, #FFD166 45%, #FF9A3C);
+      border-radius: 50%;
+      box-shadow: 0 0 50px 20px rgba(255,209,102,0.45);
+      animation: pulse 4s ease-in-out infinite;
+      z-index: 1;
+    }
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 0 50px 20px rgba(255,209,102,0.45); }
+      50%       { box-shadow: 0 0 70px 35px rgba(255,209,102,0.6); }
+    }
+
+    .ocean {
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      height: 36%;
+      background: linear-gradient(180deg, #00B4D8 0%, #0077B6 55%, #023E8A 100%);
+      z-index: 2;
+      overflow: hidden;
+    }
+    .wave {
+      position: absolute;
+      top: -18px; left: -200px;
+      width: calc(100% + 400px);
+      height: 44px;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 60'%3E%3Cpath fill='%2348CAE4' fill-opacity='0.7' d='M0,30 C240,60 480,0 720,30 C960,60 1200,0 1440,30 L1440,60 L0,60 Z'/%3E%3C/svg%3E") repeat-x;
+      animation: wave 5s linear infinite;
+    }
+    .wave2 {
+      top: -8px;
+      animation: wave 7s linear infinite reverse;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 60'%3E%3Cpath fill='%2300B4D8' fill-opacity='0.5' d='M0,20 C240,50 480,10 720,20 C960,50 1200,10 1440,20 L1440,60 L0,60 Z'/%3E%3C/svg%3E") repeat-x;
+    }
+    @keyframes wave {
+      from { transform: translateX(0); }
+      to   { transform: translateX(200px); }
+    }
+
+    .palm { position: fixed; bottom: 33%; z-index: 3; }
+    .palm-left  { left: -8px;  animation: sway 6s ease-in-out infinite; transform-origin: bottom center; }
+    .palm-right { right: -8px; animation: sway 6s ease-in-out infinite reverse; transform-origin: bottom right; }
+    @keyframes sway {
+      0%, 100% { transform: rotate(-3deg); }
+      50%       { transform: rotate(3deg); }
+    }
+
+    .flamingo {
+      position: fixed;
+      bottom: 35%; right: 15%;
+      font-size: 2.8rem;
+      z-index: 4;
+      animation: bob 3s ease-in-out infinite;
+    }
+    @keyframes bob {
+      0%, 100% { transform: translateY(0) rotate(-3deg); }
+      50%       { transform: translateY(-7px) rotate(3deg); }
+    }
+
+    .birds {
+      position: fixed;
+      top: 10%; left: 0;
+      font-size: 1rem;
+      z-index: 5;
+      opacity: 0.7;
+      animation: flyAcross 18s linear infinite;
+    }
+    @keyframes flyAcross {
+      from { transform: translateX(-60px); opacity: 0; }
+      5%   { opacity: 0.7; }
+      95%  { opacity: 0.7; }
+      to   { transform: translateX(110vw); opacity: 0; }
+    }
+
+    .content {
+      position: relative;
+      z-index: 10;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1.2rem 5rem;
+      text-align: center;
+    }
+
+    .badge {
+      background: rgba(0, 0, 0, 0.4);
+      border: 1px solid rgba(255,255,255,0.25);
+      color: var(--gold);
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      padding: 0.4rem 1.1rem;
+      border-radius: 99px;
+      margin-bottom: 1.2rem;
+      animation: fadeDown 0.8s ease both;
+    }
+
+    h1 {
+      font-family: 'Pacifico', cursive;
+      font-size: clamp(3.5rem, 18vw, 6rem);
+      color: #fff;
+      text-shadow: 0 3px 20px rgba(0,0,0,0.4);
+      line-height: 1.05;
+      animation: fadeDown 0.8s 0.1s ease both;
+      margin-bottom: 0.2rem;
+    }
+
+    .subtitle {
+      font-size: clamp(0.95rem, 4vw, 1.3rem);
+      color: rgba(255,255,255,0.9);
+      font-weight: 300;
+      margin-bottom: 1.2rem;
+      animation: fadeDown 0.8s 0.2s ease both;
+    }
+
+    .names {
+      font-family: 'Pacifico', cursive;
+      font-size: clamp(1.5rem, 7vw, 2rem);
+      color: var(--gold);
+      text-shadow: 0 2px 10px rgba(0,0,0,0.35);
+      margin-bottom: 1.8rem;
+      animation: fadeDown 0.8s 0.3s ease both;
+    }
+    .names span { color: var(--pink); }
+
+    /* Solid card — no backdrop-filter so it works in WhatsApp/iOS */
+    .card {
+      background: #0a2340;
+      border: 1.5px solid rgba(255,255,255,0.18);
+      border-radius: 24px;
+      padding: 1.8rem 2.5rem;
+      box-shadow: 0 12px 40px rgba(0,0,0,0.5);
+      animation: fadeUp 0.9s 0.4s ease both;
+      width: 100%;
+      max-width: 300px;
+    }
+
+    .days-number {
+      font-family: 'Pacifico', cursive;
+      font-size: clamp(5rem, 22vw, 9rem);
+      color: #fff;
+      line-height: 1;
+      text-shadow: 0 0 30px rgba(255,209,102,0.6), 0 3px 12px rgba(0,0,0,0.3);
+      animation: countUp 1s 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+    }
+
+    .days-label {
+      font-size: 0.95rem;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-top: 0.2rem;
+    }
+
+    .date-info {
+      margin-top: 0.9rem;
+      font-size: 0.82rem;
+      color: rgba(255,255,255,0.6);
+    }
+
+    .progress-wrap {
+      margin-top: 1.6rem;
+      width: 100%;
+      max-width: 300px;
+      animation: fadeUp 0.9s 0.6s ease both;
+    }
+    .progress-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.72rem;
+      color: rgba(255,255,255,0.55);
+      margin-bottom: 0.4rem;
+    }
+    .progress-track {
+      height: 7px;
+      background: rgba(255,255,255,0.18);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      border-radius: 99px;
+      background: linear-gradient(90deg, var(--teal), var(--gold));
+      width: 0%;
+      transition: width 1.5s cubic-bezier(0.4,0,0.2,1);
+    }
+
+    .icons {
+      display: flex;
+      gap: 1.3rem;
+      margin-top: 2rem;
+      font-size: 1.9rem;
+      animation: fadeUp 0.9s 0.7s ease both;
+    }
+    .icon-wrap { animation: float 3s ease-in-out infinite; }
+    .icon-wrap:nth-child(2) { animation-delay: 0.5s; }
+    .icon-wrap:nth-child(3) { animation-delay: 1s; }
+    .icon-wrap:nth-child(4) { animation-delay: 1.5s; }
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50%       { transform: translateY(-7px); }
+    }
+
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-18px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes countUp {
+      from { transform: scale(0.5); opacity: 0; }
+      to   { transform: scale(1);   opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="sun"></div>
+
+  <div class="palm palm-left">
+    <svg width="100" height="220" viewBox="0 0 120 260" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect x="52" y="80" width="16" height="180" rx="8" fill="#5C3D2E" transform="rotate(5 60 260)"/>
+      <ellipse cx="60" cy="90" rx="50" ry="20" fill="#2d6a4f" transform="rotate(-30 60 90)"/>
+      <ellipse cx="30" cy="70" rx="50" ry="16" fill="#40916c" transform="rotate(-60 30 70)"/>
+      <ellipse cx="90" cy="75" rx="50" ry="16" fill="#52b788" transform="rotate(20 90 75)"/>
+      <ellipse cx="45" cy="55" rx="45" ry="14" fill="#2d6a4f" transform="rotate(-80 45 55)"/>
+      <ellipse cx="75" cy="55" rx="45" ry="14" fill="#40916c" transform="rotate(50 75 55)"/>
+    </svg>
+  </div>
+
+  <div class="palm palm-right">
+    <svg width="100" height="220" viewBox="0 0 120 260" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect x="52" y="80" width="16" height="180" rx="8" fill="#5C3D2E" transform="rotate(-5 60 260)"/>
+      <ellipse cx="60" cy="90" rx="50" ry="20" fill="#2d6a4f" transform="rotate(30 60 90)"/>
+      <ellipse cx="90" cy="70" rx="50" ry="16" fill="#40916c" transform="rotate(60 90 70)"/>
+      <ellipse cx="30" cy="75" rx="50" ry="16" fill="#52b788" transform="rotate(-20 30 75)"/>
+      <ellipse cx="75" cy="55" rx="45" ry="14" fill="#2d6a4f" transform="rotate(80 75 55)"/>
+      <ellipse cx="45" cy="55" rx="45" ry="14" fill="#40916c" transform="rotate(-50 45 55)"/>
+    </svg>
+  </div>
+
+  <div class="flamingo">🦩</div>
+  <div class="birds">🕊️ 🕊️ 🕊️</div>
+
+  <div class="ocean">
+    <div class="wave"></div>
+    <div class="wave wave2"></div>
+  </div>
+
+  <div class="content">
+    <div class="badge">✈️ Cuenta regresiva</div>
+    <h1>Miami</h1>
+    <div class="subtitle">🌊 La aventura está cerca 🌴</div>
+    <div class="names">Sol <span>&</span> Nacho</div>
+
+    <div class="card">
+      <div class="days-number" id="daysCount">...</div>
+      <div class="days-label">días restantes</div>
+      <div class="date-info" id="dateInfo"></div>
+    </div>
+
+    <div class="progress-wrap">
+      <div class="progress-label">
+        <span>Hoy</span>
+        <span>7 Ago</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+    </div>
+
+    <div class="icons">
+      <div class="icon-wrap">🌺</div>
+      <div class="icon-wrap">🏖️</div>
+      <div class="icon-wrap">🍹</div>
+      <div class="icon-wrap">🎉</div>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      var now    = new Date();
+      var target = new Date(now.getFullYear(), 7, 7); // mes 7 = agosto
+      if (now > target) target.setFullYear(target.getFullYear() + 1);
+
+      var diffMs   = target - now;
+      var diffDays = Math.ceil(diffMs / (1000 * 60 * 60 * 24));
+
+      var el = document.getElementById('daysCount');
+      if (el) el.textContent = diffDays;
+
+      var months = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+      var elDate = document.getElementById('dateInfo');
+      if (elDate) elDate.textContent = '📅 ' + target.getDate() + ' de ' + months[target.getMonth()] + ' ' + target.getFullYear();
+
+      var yearStart = new Date(now.getFullYear(), 0, 1);
+      var totalDays = (target - yearStart) / (1000 * 60 * 60 * 24);
+      var elapsed   = (now - yearStart)    / (1000 * 60 * 60 * 24);
+      var pct       = Math.min(100, Math.max(0, (elapsed / totalDays) * 100));
+
+      setTimeout(function() {
+        var bar = document.getElementById('progressFill');
+        if (bar) bar.style.width = pct + '%';
+      }, 900);
+    })();
+  </script>
+</body>
+</html>
